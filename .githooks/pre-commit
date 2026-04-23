@@ -1,0 +1,21 @@
+#!/bin/bash
+# 防止提交 node_modules
+if git diff --cached --name-only | grep -q "node_modules"; then
+    echo "❌ 错误: 不能提交 node_modules/"
+    echo "   请运行: git reset HEAD node_modules/"
+    exit 1
+fi
+
+# 检查是否有大文件 (>1MB)
+large_files=$(git diff --cached --name-only | xargs -I {} du -m {} 2>/dev/null | awk '$1 > 1 {print $2}')
+if [ -n "$large_files" ]; then
+    echo "⚠️  警告: 检测到大文件 (>1MB):"
+    echo "$large_files"
+    read -p "确定要提交吗? (y/N) " -n 1 -r
+    echo
+    if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+        exit 1
+    fi
+fi
+
+echo "✅ pre-commit 检查通过"

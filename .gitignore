@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+*.js.map
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Test outputs
+out/
+test-output/
+*.test.pdf
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+
+# Screenshots and media (keep if needed)
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.mp4
+
+# PDF outputs (except samples)
+*.pdf
+!tests/sample*.pdf
+
+# MCP server specific
+mcp-server/node_modules/
+mcp-server/*.log
+
+# Project specific
+chunked_*.json
+*_note*.md
+CLAUDE_RESPONSE*.md
+CLAUDE_RESPONSE*.txt
+CLAUDE_TEST.md
+
+# Claude Code 源码分析 - 大文件不追踪
+*.tgz
+repo.zip
+package/vendor/
+package/cli.js.map
+restored-src/node_modules/
